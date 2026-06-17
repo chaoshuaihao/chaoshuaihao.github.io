@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人博客 - 郝朝帅</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="container nav">
+      <div class="logo">郝朝帅</div>
+      <nav>
+        <a href="index.html">首页</a>
+        <a href="blog.html">个人博客</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>个人博客</h1>
+      <p class="subtitle">记录学习、项目、专利、AI工具和个人成长。</p>
+    </section>
+
+    <section id="blog-list" class="blog-list"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 郝朝帅</p>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script>
+    const list = document.getElementById("blog-list");
+
+    posts.forEach(post => {
+      const item = document.createElement("a");
+      item.className = "blog-item";
+      item.href = post.link;
+      item.innerHTML = `
+        <h2>${post.title}</h2>
+        <p class="time">${post.date}</p>
+        <p>${post.desc}</p>
+      `;
+      list.appendChild(item);
+    });
+  </script>
+</body>
+</html>
